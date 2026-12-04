@@ -44,7 +44,7 @@ export const DEFAULT_BUSINESS_CONFIG: BusinessConfig = {
       description:
         'Um ambiente alegre, seguro e acompanhado de perto, com recreação ao ar livre, áreas de descanso e rotina adaptada ao porte e à energia de cada pet na Família Pet.',
       priceNote: 'Diárias, pacotes de creche e hospedagem sob consulta',
-      image: PHOTO_PATIO_WATER,
+      image: '',
       icon: 'heart',
     },
     {

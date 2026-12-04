@@ -45,39 +45,47 @@ function ServiceRow({
   const isReversed = index % 2 === 1;
   const displayNumber = String(index + 1).padStart(2, '0');
 
+  const hasImage = Boolean(service.image);
+
   return (
     <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-      <div className={`lg:col-span-7 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
-        <div className="group relative aspect-[16/10] sm:aspect-[4/3] lg:aspect-[16/10] rounded-[2rem] overflow-hidden bg-gradient-to-br from-[#B2ECEF] to-[#7DDCE2]/50 flex items-center justify-center">
-          {!imgFailed && service.image ? (
-            <img
-              src={service.image}
-              alt={service.title}
-              referrerPolicy="no-referrer"
-              loading="lazy"
-              decoding="async"
-              onError={() => setImgFailed(true)}
-              className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+      {hasImage && (
+        <div className={`lg:col-span-7 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
+          <div className="group relative aspect-[16/10] sm:aspect-[4/3] lg:aspect-[16/10] rounded-[2rem] overflow-hidden bg-gradient-to-br from-[#B2ECEF] to-[#7DDCE2]/50 flex items-center justify-center">
+            {!imgFailed ? (
+              <img
+                src={service.image}
+                alt={service.title}
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
+                onError={() => setImgFailed(true)}
+                className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+              />
+            ) : (
+              <div className="flex flex-col items-center gap-3 p-8 text-[#075B62]">
+                {renderServiceIcon(service.icon)}
+                <span className="font-display font-semibold text-base">
+                  {service.title}
+                </span>
+              </div>
+            )}
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#073A40]/20 via-transparent to-transparent"
+              aria-hidden="true"
             />
-          ) : (
-            <div className="flex flex-col items-center gap-3 p-8 text-[#075B62]">
-              {renderServiceIcon(service.icon)}
-              <span className="font-display font-semibold text-base">
-                {service.title}
-              </span>
-            </div>
-          )}
-          <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#073A40]/20 via-transparent to-transparent"
-            aria-hidden="true"
-          />
+          </div>
         </div>
-      </div>
+      )}
 
       <div
-        className={`lg:col-span-5 ${
-          isReversed ? 'lg:order-1 lg:pr-4' : 'lg:order-2 lg:pl-4'
-        }`}
+        className={
+          hasImage
+            ? `lg:col-span-5 ${
+                isReversed ? 'lg:order-1 lg:pr-4' : 'lg:order-2 lg:pl-4'
+              }`
+            : 'lg:col-span-12 max-w-3xl'
+        }
       >
         <div className="inline-flex items-center gap-3 mb-4">
           <span className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-white/80 text-[#008E97] transition-transform duration-300 hover:scale-105">

@@ -109,6 +109,24 @@ export function WhatsAppPreFilterModal({
       return;
     }
     setValidationError(null);
+    void fetch('/api/leads/github', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      keepalive: true,
+      body: JSON.stringify({
+        tutorName,
+        petName,
+        species,
+        petSize,
+        serviceChoice,
+        schedulePeriod,
+        scheduleDetails,
+        needsMedication,
+        medicationDetails,
+        vaccines,
+        notes,
+      }),
+    }).catch(() => {});
   };
 
   return (

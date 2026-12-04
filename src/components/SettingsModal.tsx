@@ -26,12 +26,23 @@ export function SettingsModal({
   const [tab, setTab] = useState<SettingsTab>(initialTab);
   const [draft, setDraft] = useState<BusinessConfig>(config);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [githubInfo, setGithubInfo] = useState<{
+    repoConfigured: boolean;
+    repoName: string | null;
+    webhookUrl: string;
+  } | null>(null);
 
   useEffect(() => {
     if (isOpen) {
       setTab(initialTab);
       setDraft(config);
       setSavedNotice(false);
+      fetch('/api/github/status')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data) setGithubInfo(data);
+        })
+        .catch(() => {});
     }
   }, [isOpen, initialTab, config]);
 
@@ -345,13 +356,13 @@ export function SettingsModal({
             )}
 
             {tab === 'ai' && (
-              <div className="space-y-4">
+              <div className="space-y-5">
                 <label className="block space-y-1.5">
                   <span className="text-xs font-medium text-[#1E4F54]">
                     Orientações e regras usadas pela Recepção 24h
                   </span>
                   <textarea
-                    rows={7}
+                    rows={6}
                     value={draft.knowledgeBase}
                     onChange={(e) =>
                       setDraft((p) => ({
@@ -363,6 +374,33 @@ export function SettingsModal({
                     className="w-full px-4 py-3 rounded-2xl bg-white border border-[#008E97]/20 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#008E97]"
                   />
                 </label>
+
+                <div className="p-4 rounded-2xl bg-white border border-[#008E97]/15 space-y-2 text-xs text-[#1E4F54]">
+                  <p className="font-display text-sm font-semibold text-[#073A40]">
+                    Automação no repositório GitHub
+                  </p>
+                  <p className="leading-relaxed">
+                    Este projeto já inclui o workflow{' '}
+                    <code className="font-mono text-[#075B62]">
+                      .github/workflows/familia-pet-ai-responder.yml
+                    </code>{' '}
+                    para que a IA responda automaticamente às Issues e comentários
+                    no seu repositório GitHub usando a chave{' '}
+                    <code className="font-mono text-[#075B62]">GEMINI_API_KEY</code>{' '}
+                    nos Secrets do repositório.
+                  </p>
+                  {githubInfo && (
+                    <p className="text-[#2C6166] pt-1">
+                      Endpoint de webhook do servidor:{' '}
+                      <code className="font-mono text-[#075B62] break-all">
+                        {githubInfo.webhookUrl}
+                      </code>
+                      {githubInfo.repoConfigured && githubInfo.repoName
+                        ? ` · Sincronização ativa com ${githubInfo.repoName}`
+                        : ''}
+                    </p>
+                  )}
+                </div>
               </div>
             )}
           </div>

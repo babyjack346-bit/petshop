@@ -14,20 +14,25 @@ import { WhatsAppPreFilterModal } from './components/WhatsAppPreFilterModal';
 import { DEFAULT_BUSINESS_CONFIG } from './data/defaultConfig';
 import type { BusinessConfig } from './types/site';
 
-const STORAGE_KEY = 'familia_pet_business_config_v2';
+const STORAGE_KEY = 'familia_pet_business_config_v3';
 
 function loadStoredConfig(): BusinessConfig {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw =
+      window.localStorage.getItem(STORAGE_KEY) ||
+      window.localStorage.getItem('familia_pet_business_config_v2');
     if (!raw) return DEFAULT_BUSINESS_CONFIG;
     const parsed = JSON.parse(raw) as Partial<BusinessConfig>;
+    const services =
+      Array.isArray(parsed.services) && parsed.services.length > 0
+        ? parsed.services.map((s) =>
+            s.id === 'creche-pousada' ? { ...s, image: '' } : s,
+          )
+        : DEFAULT_BUSINESS_CONFIG.services;
     return {
       ...DEFAULT_BUSINESS_CONFIG,
       ...parsed,
-      services:
-        Array.isArray(parsed.services) && parsed.services.length > 0
-          ? parsed.services
-          : DEFAULT_BUSINESS_CONFIG.services,
+      services,
     };
   } catch {
     return DEFAULT_BUSINESS_CONFIG;
