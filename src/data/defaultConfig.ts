@@ -5,7 +5,8 @@ export const OFFICIAL_LOGO_URL =
 
 export const HERO_POSTER_URL =
   '/assets/aistudio/Fam_lia_Pet__Cuidado_que_Encanta_af7fb34c.png';
-export const HERO_VIDEO_URL = '/assets/hero-familia-pet.mp4';
+export const HERO_VIDEO_URL =
+  '/assets/aistudio/Cats_fur_moving_slightly_75ee83ab__1__ddf41b81.mp4';
 export const PATIO_VIDEO_URL = '/assets/patio-familia-pet.mp4';
 
 export const PHOTO_PATIO_WATER =

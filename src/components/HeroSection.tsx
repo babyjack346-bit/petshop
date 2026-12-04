@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { ChevronDown, Pause, Play } from 'lucide-react';
+import { ChevronDown, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { HERO_POSTER_URL, HERO_VIDEO_URL } from '../data/defaultConfig';
 
 interface HeroSectionProps {
@@ -12,6 +12,7 @@ export function HeroSection({ brandName }: HeroSectionProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
   const [videoReady, setVideoReady] = useState(false);
 
   const { scrollYProgress } = useScroll({
@@ -32,6 +33,14 @@ export function HeroSection({ brandName }: HeroSectionProps) {
       video.pause();
       setIsPlaying(false);
     }
+  };
+
+  const toggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !isMuted;
+    video.muted = nextMuted;
+    setIsMuted(nextMuted);
   };
 
   return (
@@ -62,7 +71,7 @@ export function HeroSection({ brandName }: HeroSectionProps) {
           src={HERO_VIDEO_URL}
           poster={HERO_POSTER_URL}
           autoPlay={!prefersReducedMotion}
-          muted
+          muted={isMuted}
           loop
           playsInline
           preload="auto"
@@ -83,18 +92,33 @@ export function HeroSection({ brandName }: HeroSectionProps) {
       />
 
       <div className="absolute bottom-6 inset-x-0 z-10 max-w-7xl mx-auto px-6 sm:px-10 flex items-center justify-between">
-        <button
-          type="button"
-          onClick={togglePlayback}
-          aria-label={isPlaying ? 'Pausar vídeo principal' : 'Reproduzir vídeo principal'}
-          className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#053B40]/55 hover:bg-[#053B40]/80 backdrop-blur-sm text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-        >
-          {isPlaying ? (
-            <Pause className="w-4 h-4" aria-hidden="true" />
-          ) : (
-            <Play className="w-4 h-4 translate-x-[1px]" aria-hidden="true" />
-          )}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={togglePlayback}
+            aria-label={isPlaying ? 'Pausar vídeo principal' : 'Reproduzir vídeo principal'}
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#053B40]/55 hover:bg-[#053B40]/80 backdrop-blur-sm text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            {isPlaying ? (
+              <Pause className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <Play className="w-4 h-4 translate-x-[1px]" aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleMute}
+            aria-label={isMuted ? 'Ativar som do vídeo' : 'Silenciar vídeo'}
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#053B40]/55 hover:bg-[#053B40]/80 backdrop-blur-sm text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            {isMuted ? (
+              <VolumeX className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <Volume2 className="w-4 h-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
 
         <a
           href="#apresentacao"
@@ -105,7 +129,7 @@ export function HeroSection({ brandName }: HeroSectionProps) {
           <ChevronDown className="w-4 h-4" aria-hidden="true" />
         </a>
 
-        <span className="w-10" aria-hidden="true" />
+        <span className="w-20" aria-hidden="true" />
       </div>
     </section>
   );
