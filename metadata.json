@@ -1,0 +1,6 @@
+{
+  "name": "Família Pet – Estética e Pet Shop | Curitiba – PR",
+  "description": "Família Pet em Curitiba – PR. Estética e Pet Shop com o cuidado que seu pet merece, carinho, atenção e recepção virtual 24 horas integrada ao WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
