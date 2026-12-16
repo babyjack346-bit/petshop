@@ -348,7 +348,7 @@ export function SettingsModal({
                         instagramHandle: e.target.value,
                       }))
                     }
-                    placeholder="@familiapet.cwb"
+                    placeholder="@familiapet_daycare"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#008E97]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#008E97]"
                   />
                 </label>

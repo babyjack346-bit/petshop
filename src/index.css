@@ -20,6 +20,20 @@
   }
 }
 
+.pink-glow-btn {
+  background: linear-gradient(135deg, #ff3399 0%, #e60073 100%);
+  box-shadow: 0 10px 25px -6px rgba(230, 0, 115, 0.55);
+}
+
+.pink-glow-btn:hover {
+  filter: brightness(1.06);
+}
+
+.pink-card-frame {
+  border: 3px solid #ff2e93;
+  box-shadow: 0 18px 40px -12px rgba(255, 46, 147, 0.3);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

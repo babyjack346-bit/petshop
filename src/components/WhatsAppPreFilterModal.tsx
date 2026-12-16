@@ -13,21 +13,23 @@ interface WhatsAppPreFilterModalProps {
   initialNotes?: string;
 }
 
-type PetSize = 'Pequeno' | 'Médio' | 'Grande';
-type PetSpecies = 'Cão' | 'Gato';
-type VaccineStatus = 'Em dia (carteira atualizada)' | 'Em atualização / confirmar com a equipe';
+type PetSize = 'Pequeno' | 'Médio' | 'Grande' | 'GG';
+type NeuteredStatus = 'Sim, castrado(a)' | 'Ainda não / confirmar';
+type VaccineStatus =
+  | 'Em dia (V8/V10, antirrábica, gripe, giárdia + vermífugo/antipulgas)'
+  | 'Em atualização / confirmar com a equipe';
 
 const SERVICE_OPTIONS = [
-  'Creche',
-  'Pousada / Hospedagem',
-  'Estética / Banho e Tosa',
-  'Visita de adaptação',
+  'Day Care (Planos Mensais)',
+  'Hotelzinho (Hospedagem)',
+  'Avaliação Gratuita (~2h)',
+  'Visita ao Espaço (Sáb/Dom 48h)',
 ];
 
 const SCHEDULE_OPTIONS = [
-  'Manhã',
-  'Tarde',
-  'Dia inteiro (Integral)',
+  'Seg a Sex (07h–19h)',
+  'Hospedagem (Check-in 13h / Out 11h)',
+  'Avaliação na semana',
   'Horário específico',
 ];
 
@@ -40,15 +42,15 @@ export function WhatsAppPreFilterModal({
 }: WhatsAppPreFilterModalProps) {
   const [tutorName, setTutorName] = useState('');
   const [petName, setPetName] = useState('');
-  const [species, setSpecies] = useState<PetSpecies>('Cão');
+  const [neutered, setNeutered] = useState<NeuteredStatus>('Sim, castrado(a)');
   const [petSize, setPetSize] = useState<PetSize>('Médio');
-  const [serviceChoice, setServiceChoice] = useState('Creche');
-  const [schedulePeriod, setSchedulePeriod] = useState('Dia inteiro (Integral)');
+  const [serviceChoice, setServiceChoice] = useState('Day Care (Planos Mensais)');
+  const [schedulePeriod, setSchedulePeriod] = useState('Seg a Sex (07h–19h)');
   const [scheduleDetails, setScheduleDetails] = useState('');
   const [needsMedication, setNeedsMedication] = useState<'Não' | 'Sim'>('Não');
   const [medicationDetails, setMedicationDetails] = useState('');
   const [vaccines, setVaccines] = useState<VaccineStatus>(
-    'Em dia (carteira atualizada)',
+    'Em dia (V8/V10, antirrábica, gripe, giárdia + vermífugo/antipulgas)',
   );
   const [notes, setNotes] = useState(initialNotes);
   const [validationError, setValidationError] = useState<string | null>(null);
@@ -75,8 +77,9 @@ export function WhatsAppPreFilterModal({
     `Olá, ${brandName}! Gostaria de atendimento:`,
     ``,
     `• Tutor(a): ${tutorName.trim() || 'Não informado'}`,
-    `• Pet: ${petName.trim() ? `${petName.trim()} (${species})` : species}`,
+    `• Cão: ${petName.trim() || 'Não informado'}`,
     `• Porte do animal: ${petSize}`,
+    `• Castração: ${neutered}`,
     `• Interesse: ${serviceChoice}`,
     `• Horário / Rotina: ${schedulePeriod}${scheduleDetails.trim() ? ` (${scheduleDetails.trim()})` : ''}`,
     `• Remédio / Medicação: ${
@@ -84,7 +87,7 @@ export function WhatsAppPreFilterModal({
         ? medicationDetails.trim() || 'Sim (informar detalhes)'
         : 'Não toma medicação'
     }`,
-    `• Vacinas: ${vaccines}`,
+    `• Vacinas e Proteções: ${vaccines}`,
     notes.trim() ? `• Observações: ${notes.trim()}` : '',
   ]
     .filter(Boolean)
@@ -104,7 +107,7 @@ export function WhatsAppPreFilterModal({
     if (needsMedication === 'Sim' && !medicationDetails.trim()) {
       e.preventDefault();
       setValidationError(
-        'Informe qual remédio e o horário em que o pet precisa tomar.',
+        'Informe qual remédio e o horário em que o cão precisa tomar.',
       );
       return;
     }
@@ -116,7 +119,8 @@ export function WhatsAppPreFilterModal({
       body: JSON.stringify({
         tutorName,
         petName,
-        species,
+        species: 'Cão',
+        neutered,
         petSize,
         serviceChoice,
         schedulePeriod,
@@ -183,7 +187,7 @@ export function WhatsAppPreFilterModal({
 
             <label className="block space-y-1.5">
               <span className="text-xs font-semibold text-[#073A40]">
-                Nome do pet (opcional)
+                Nome do cão (opcional)
               </span>
               <input
                 type="text"
@@ -198,43 +202,47 @@ export function WhatsAppPreFilterModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <span className="block text-xs font-semibold text-[#073A40]">
-                Espécie
+                Porte do animal *
               </span>
-              <div className="grid grid-cols-2 gap-1.5 p-1 bg-white rounded-xl border border-[#008E97]/15">
-                {(['Cão', 'Gato'] as PetSpecies[]).map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setSpecies(opt)}
-                    className={`py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
-                      species === opt
-                        ? 'bg-[#008E97] text-white'
-                        : 'text-[#1E4F54] hover:bg-[#EBF9FA]'
-                    }`}
-                  >
-                    {opt}
-                  </button>
-                ))}
+              <div className="grid grid-cols-4 gap-1 p-1 bg-white rounded-xl border border-[#008E97]/15">
+                {(['Pequeno', 'Médio', 'Grande', 'GG'] as PetSize[]).map(
+                  (size) => (
+                    <button
+                      key={size}
+                      type="button"
+                      onClick={() => setPetSize(size)}
+                      className={`py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
+                        petSize === size
+                          ? 'bg-[#008E97] text-white'
+                          : 'text-[#1E4F54] hover:bg-[#EBF9FA]'
+                      }`}
+                    >
+                      {size}
+                    </button>
+                  ),
+                )}
               </div>
             </div>
 
             <div className="space-y-1.5">
               <span className="block text-xs font-semibold text-[#073A40]">
-                Porte do animal *
+                Cão castrado?
               </span>
-              <div className="grid grid-cols-3 gap-1.5 p-1 bg-white rounded-xl border border-[#008E97]/15">
-                {(['Pequeno', 'Médio', 'Grande'] as PetSize[]).map((size) => (
+              <div className="grid grid-cols-2 gap-1 p-1 bg-white rounded-xl border border-[#008E97]/15">
+                {(
+                  ['Sim, castrado(a)', 'Ainda não / confirmar'] as NeuteredStatus[]
+                ).map((opt) => (
                   <button
-                    key={size}
+                    key={opt}
                     type="button"
-                    onClick={() => setPetSize(size)}
-                    className={`py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
-                      petSize === size
+                    onClick={() => setNeutered(opt)}
+                    className={`py-2 px-1.5 text-[11px] font-semibold rounded-lg transition-colors cursor-pointer ${
+                      neutered === opt
                         ? 'bg-[#008E97] text-white'
                         : 'text-[#1E4F54] hover:bg-[#EBF9FA]'
                     }`}
                   >
-                    {size}
+                    {opt === 'Sim, castrado(a)' ? 'Sim, castrado' : 'Confirmar'}
                   </button>
                 ))}
               </div>
@@ -265,9 +273,9 @@ export function WhatsAppPreFilterModal({
 
           <div className="space-y-2">
             <span className="block text-xs font-semibold text-[#073A40]">
-              Horário preferido ou rotina
+              Horário ou período desejado
             </span>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <div className="grid grid-cols-2 gap-1.5">
               {SCHEDULE_OPTIONS.map((period) => (
                 <button
                   key={period}
@@ -287,14 +295,14 @@ export function WhatsAppPreFilterModal({
               type="text"
               value={scheduleDetails}
               onChange={(e) => setScheduleDetails(e.target.value)}
-              placeholder="Ex.: Entrada às 08h30, ou horário da refeição"
+              placeholder="Ex.: Entrada às 08h30, datas da hospedagem ou dias fixos"
               className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#008E97]/20 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#008E97]"
             />
           </div>
 
           <div className="space-y-2">
             <span className="block text-xs font-semibold text-[#073A40]">
-              Tem algum remédio para tomar?
+              Tem algum remédio ou horário especial?
             </span>
             <div className="grid grid-cols-2 gap-2">
               {(['Não', 'Sim'] as const).map((choice) => (
@@ -334,12 +342,12 @@ export function WhatsAppPreFilterModal({
 
           <div className="space-y-2">
             <span className="block text-xs font-semibold text-[#073A40]">
-              Vacinas em dia?
+              Vacinas, vermífugo e antipulgas em dia?
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {(
                 [
-                  'Em dia (carteira atualizada)',
+                  'Em dia (V8/V10, antirrábica, gripe, giárdia + vermífugo/antipulgas)',
                   'Em atualização / confirmar com a equipe',
                 ] as VaccineStatus[]
               ).map((status) => (
@@ -367,13 +375,13 @@ export function WhatsAppPreFilterModal({
 
           <label className="block space-y-1.5">
             <span className="text-xs font-semibold text-[#073A40]">
-              Observações adicionais (opcional)
+              Observações sobre comportamento ou alimentação (opcional)
             </span>
             <textarea
               rows={2}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Algum cuidado especial, alergia ou comportamento?"
+              placeholder="Ex.: É sociável com outros cães, come 2x ao dia..."
               className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#008E97]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#008E97]"
             />
           </label>
@@ -402,8 +410,8 @@ export function WhatsAppPreFilterModal({
             aria-disabled={!canSubmit}
             className={`inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold text-white transition-all ${
               canSubmit
-                ? 'bg-gradient-to-r from-[#008E97] to-[#00A7B2] hover:brightness-105 active:scale-[0.98]'
-                : 'bg-[#008E97]/75 hover:bg-[#008E97]'
+                ? 'pink-glow-btn active:scale-[0.98]'
+                : 'bg-[#FF1E8E]/75 hover:bg-[#FF1E8E]'
             }`}
           >
             <MessageCircle className="w-4 h-4" aria-hidden="true" />

@@ -21,9 +21,9 @@ interface ReceptionDrawerProps {
 }
 
 const QUICK_PROMPTS = [
-  'Quero agendar creche ou pousada',
-  'Como funciona a adaptação para cães e gatos?',
-  'Quais vacinas e cuidados vocês pedem?',
+  'Quais são os valores do Hotelzinho por porte?',
+  'Como funciona a Avaliação Comportamental Gratuita?',
+  'Quais vacinas e requisitos vocês pedem para Day Care?',
 ];
 
 function createWelcomeMessage(brandName: string, city: string): ChatMessage {
@@ -223,8 +223,8 @@ export function ReceptionDrawer({
               <div
                 className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                   msg.role === 'user'
-                    ? 'bg-gradient-to-r from-[#008E97] to-[#00A7B2] text-white rounded-br-sm'
-                    : 'bg-white text-[#0D2B2E] border border-[#008E97]/12 rounded-bl-sm'
+                    ? 'pink-glow-btn text-white rounded-br-sm'
+                    : 'bg-white text-[#082F49] border border-[#00A6CE]/15 rounded-bl-sm'
                 }`}
               >
                 {msg.text}
@@ -306,7 +306,7 @@ export function ReceptionDrawer({
               type="submit"
               disabled={!input.trim() || isLoading}
               aria-label="Enviar mensagem"
-              className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#008E97] text-white hover:bg-[#075B62] disabled:opacity-45 transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full pink-glow-btn text-white disabled:opacity-45 transition-all cursor-pointer shrink-0"
             >
               <Send className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -315,10 +315,10 @@ export function ReceptionDrawer({
           <button
             type="button"
             onClick={handleOpenFilteredWhatsApp}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#EBF9FA] hover:bg-[#DDF4F6] text-[#075B62] text-xs font-semibold transition-colors cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#E5F9FE] hover:bg-[#D4F3FC] border border-[#FF2E93]/25 text-[#082F49] text-xs font-semibold transition-colors cursor-pointer"
           >
             <MessageCircle
-              className="w-4 h-4 text-[#008E97]"
+              className="w-4 h-4 text-[#FF1E8E]"
               aria-hidden="true"
             />
             <span>

@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, MessageCircle } from 'lucide-react';
-import { BrandMark } from './BrandMark';
+import { ChevronRight, Heart, MessageCircle, PawPrint } from 'lucide-react';
 import { PRESENTATION_IMAGE } from '../data/defaultConfig';
 
 interface PresentationSectionProps {
@@ -8,7 +7,7 @@ interface PresentationSectionProps {
   slogan: string;
   city: string;
   onOpenReception: () => void;
-  onOpenWhatsAppFilter: () => void;
+  onOpenWhatsAppFilter: (prefillNotes?: string) => void;
 }
 
 export function PresentationSection({
@@ -23,78 +22,16 @@ export function PresentationSection({
   return (
     <section
       id="apresentacao"
-      className="relative overflow-hidden bg-gradient-to-b from-[#008E97] via-[#B2ECEF] via-12% to-[#F6FCFC] to-26% pt-28 pb-24 sm:pt-36 sm:pb-32"
+      className="relative overflow-hidden bg-gradient-to-b from-[#E5F9FE] via-[#F7FDFF] to-[#DDF6FD] py-16 sm:py-24"
     >
-      <div
-        className="pointer-events-none absolute -top-24 right-0 w-[520px] h-[520px] rounded-full bg-[#3EC4CE]/20 blur-3xl"
-        aria-hidden="true"
-      />
       <div className="relative max-w-7xl mx-auto px-6 sm:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-center">
-            <div className="mb-7">
-              <BrandMark showWordmark={false} size="lg" />
-            </div>
-
-            <p className="text-sm font-medium text-[#075B62]/90 tracking-wide mb-4">
-              {city} <span aria-hidden="true">·</span> Creche, Pousada e Estética
-            </p>
-
-            <h1 className="font-display text-[clamp(2.25rem,4vw,3.5rem)] font-bold leading-[1.08] tracking-tight text-[#073A40] text-balance mb-6">
-              Um lugar especial para quem faz parte da sua família.
-            </h1>
-
-            <p className="text-base sm:text-lg leading-relaxed text-[#1E4F54] max-w-xl mb-5">
-              Na <strong className="font-semibold text-[#075B62]">{brandName}</strong>,
-              cada cão e cada gato é recebido com respeito ao seu jeito único,
-              carinho genuíno e atenção aos detalhes que trazem tranquilidade para
-              quem ama.
-            </p>
-
-            <p className="text-base leading-relaxed text-[#2C6166] max-w-xl mb-9">
-              Mais do que uma creche, pousada e pet shop em Curitiba, construímos
-              uma rotina leve, alegre e acolhedora para que seu companheiro viva
-              experiências seguras e cheias de afeto — com{' '}
-              <span className="font-medium text-[#075B62]">
-                {slogan.toLowerCase()}
-              </span>
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={onOpenReception}
-                className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#008E97] to-[#00A7B2] text-white font-semibold text-sm sm:text-base hover:brightness-105 active:scale-[0.98] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#008E97]"
-              >
-                <MessageCircle
-                  className="w-4 h-4 transition-transform duration-200 group-hover:scale-110"
-                  aria-hidden="true"
-                />
-                <span className="whitespace-nowrap">
-                  Conversar com nossa recepção
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenWhatsAppFilter}
-                className="group inline-flex items-center gap-2 px-5 py-3.5 text-sm sm:text-base font-semibold text-[#075B62] hover:text-[#008E97] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008E97] rounded-full"
-              >
-                <span>Falar no WhatsApp</span>
-                <ArrowRight
-                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 flex items-stretch">
-            <div className="relative w-full min-h-[340px] lg:min-h-[500px] rounded-[2.25rem] overflow-hidden bg-gradient-to-br from-[#B2ECEF] to-[#008E97]/30 flex items-center justify-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-5 relative">
+            <div className="relative rounded-[2rem] overflow-hidden pink-card-frame bg-[#C6F2FC] aspect-[4/3]">
               {!imgError ? (
                 <img
                   src={PRESENTATION_IMAGE}
-                  alt={`Cães convivendo felizes no pátio da ${brandName}`}
+                  alt={`Turma de cães reunida e feliz no pátio da ${brandName}`}
                   referrerPolicy="no-referrer"
                   loading="lazy"
                   decoding="async"
@@ -102,20 +39,78 @@ export function PresentationSection({
                   className="w-full h-full object-cover object-center"
                 />
               ) : (
-                <div className="p-8 text-center text-[#075B62]">
-                  <BrandMark showWordmark={false} className="mb-3" size="lg" />
-                  <p className="font-display font-semibold">{brandName}</p>
+                <div className="w-full h-full flex items-center justify-center p-8 text-[#082F49] font-display font-bold">
+                  {brandName} · {city}
                 </div>
               )}
+            </div>
 
-              <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#073A40]/70 via-[#073A40]/25 to-transparent flex items-end p-7"
-                aria-hidden="true"
+            <div
+              className="absolute -bottom-5 -right-3 sm:right-2 w-16 h-16 rounded-full bg-gradient-to-br from-[#FF4DA6] to-[#E60073] border-4 border-white shadow-lg shadow-[#FF1E8E]/35 flex items-center justify-center text-white"
+              aria-hidden="true"
+            >
+              <PawPrint className="w-7 h-7" />
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 flex flex-col justify-center">
+            <p className="text-sm font-bold text-[#FF1E8E] mb-2">
+              DAY CARE E HOTELZINHO PARA CÃES · {city}
+            </p>
+
+            <h1 className="font-display text-[clamp(2rem,3.4vw,2.85rem)] font-extrabold leading-[1.1] tracking-tight text-[#082F49] text-balance mb-5">
+              Um segundo lar para{' '}
+              <span className="text-[#FF1E8E]">o seu melhor amigo!</span>
+            </h1>
+
+            <p className="text-base leading-relaxed text-[#234B64] mb-4">
+              Aqui na <strong className="font-bold text-[#082F49]">{brandName}</strong>,
+              oferecemos um ambiente preparado para proporcionar diversão,
+              socialização, carinho e descanso.{' '}
+              <span className="font-semibold text-[#0074A8]">{slogan}</span>
+            </p>
+
+            <p className="text-sm sm:text-base leading-relaxed text-[#355C73] mb-7">
+              Tudo começa com uma{' '}
+              <strong className="font-semibold text-[#082F49]">
+                Avaliação Comportamental Gratuita (~2h)
+              </strong>{' '}
+              para conhecermos seu cão no pátio e no espaço de descanso, com
+              atualizações diárias por fotos e vídeos no grupo do WhatsApp.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenWhatsAppFilter(
+                    'Quero agendar a Avaliação Comportamental Gratuita para o meu cão.',
+                  )
+                }
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full pink-glow-btn text-white font-semibold text-sm sm:text-base active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#FF1E8E]"
               >
-                <p className="text-white/95 text-sm font-medium tracking-wide">
-                  Cães acolhidos com atenção, diversão e tranquilidade
-                </p>
-              </div>
+                <span>Agendar Avaliação Gratuita</span>
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenReception}
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white border border-[#00A6CE]/25 text-[#0074A8] hover:border-[#FF2E93]/50 hover:text-[#FF1E8E] font-semibold text-sm sm:text-base transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A6CE]"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <span>Recepção IA 24h</span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            className="hidden lg:flex lg:col-span-2 items-center justify-center"
+            aria-hidden="true"
+          >
+            <div className="relative w-32 h-32 rounded-full bg-gradient-to-br from-[#29D3F2] to-[#009EC7] shadow-xl shadow-[#009EC7]/25 flex items-center justify-center">
+              <PawPrint className="w-16 h-16 text-white/95" />
+              <Heart className="w-7 h-7 text-[#FF2E93] fill-[#FF2E93] absolute translate-y-2" />
             </div>
           </div>
         </div>

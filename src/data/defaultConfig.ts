@@ -6,115 +6,245 @@ export const OFFICIAL_LOGO_URL =
 export const HERO_POSTER_URL =
   '/assets/aistudio/Fam_lia_Pet__Cuidado_que_Encanta_af7fb34c.png';
 export const HERO_VIDEO_URL =
-  '/assets/aistudio/Cats_fur_moving_slightly_75ee83ab__1__ddf41b81.mp4';
-export const PATIO_VIDEO_URL = '/assets/patio-familia-pet.mp4';
+  '/assets/aistudio/Sem_dar_zoom_140a5155_2456f33f.mp4';
+export const SLEEP_ROOM_VIDEO_URL =
+  '/assets/aistudio/WhatsApp_Video_2026-12-16_at_11.06.48_d42766cc.mp4';
 
-export const PHOTO_PATIO_WATER =
-  '/assets/aistudio/SaveClip.App_622141242_18070107776424212_2872794597281801628_n_56e5c5d9.jpg';
-export const PHOTO_DACHSHUND_SLIDE =
-  '/assets/aistudio/SaveClip.App_472234360_18297126736233534_813780332236903137_n_d92fc493.jpg';
-export const PHOTO_SCHNAUZER_FRIENDS =
-  '/assets/aistudio/SaveClip.App_472231625_18297126877233534_3674438758156807571_n_777de6b3.jpg';
-export const PHOTO_DECK_FRIENDS =
-  '/assets/aistudio/SaveClip.App_436163682_18264254392233534_7464983841241571131_n_dedc70ea.jpg';
-export const PHOTO_DACHSHUND_HAPPY =
-  '/assets/aistudio/SaveClip.App_625775284_18097095347282305_5465160790778758833_n_01f373de.jpg';
+// Fotos reais atualizadas do Day Care e Hotelzinho
+export const PHOTO_FRENCHIE_SEESAW =
+  '/assets/aistudio/WhatsApp_Image_2026-12-16_at_11.06.50_eb09d135.jpeg';
+export const PHOTO_GOLDEN_WET =
+  '/assets/aistudio/WhatsApp_Image_2026-12-16_at_11.06.49__1__1825d558.jpeg';
+export const PHOTO_HOSE_POOL =
+  '/assets/aistudio/WhatsApp_Image_2026-12-16_at_11.06.49_6e1fe77f.jpeg';
+export const PHOTO_PATIO_SLIDE_RUN =
+  '/assets/aistudio/WhatsApp_Image_2026-12-16_at_11.06.48__1__815963e7.jpeg';
+export const PHOTO_WATER_JUMP_DUO =
+  '/assets/aistudio/WhatsApp_Image_2026-12-16_at_11.06.48_ceb7568c.jpeg';
+export const PHOTO_GROUP_BLUE_PLATFORM =
+  '/assets/aistudio/WhatsApp_Image_2026-12-16_at_11.06.47__4__3adfdbc7.jpeg';
+export const PHOTO_SLEEPING_ROOM =
+  '/assets/aistudio/WhatsApp_Image_2026-12-16_at_11.06.47__3__4ffa381e.jpeg';
+export const PHOTO_WATER_LEAP_POOL =
+  '/assets/aistudio/WhatsApp_Image_2026-12-16_at_11.06.47__2__96a331da.jpeg';
+export const PHOTO_WHITE_FLUFFY_SEESAW =
+  '/assets/aistudio/WhatsApp_Image_2026-12-16_at_11.06.47__1__b26d5ecd.jpeg';
+export const PHOTO_SHADED_PATIO =
+  '/assets/aistudio/WhatsApp_Image_2026-12-16_at_11.06.47_217f4254.jpeg';
 
-export const PRESENTATION_IMAGE = PHOTO_DECK_FRIENDS;
-export const DAYCARE_IMAGE = PHOTO_PATIO_WATER;
-export const GROOMING_IMAGE =
-  '/src/assets/images/service_grooming_1796391176459.jpg';
-export const SPACE_REST_IMAGE = PHOTO_DACHSHUND_SLIDE;
+export const PRESENTATION_IMAGE = PHOTO_GROUP_BLUE_PLATFORM;
+export const DAYCARE_IMAGE = PHOTO_PATIO_SLIDE_RUN;
+export const SPACE_REST_IMAGE = PHOTO_SLEEPING_ROOM;
+
+export const FACEBOOK_PAGE_NAME = 'Família Pet Day Care';
+export const INSTAGRAM_DEFAULT_HANDLE = '@familiapet_daycare';
 
 export const DEFAULT_BUSINESS_CONFIG: BusinessConfig = {
   name: 'Família Pet',
-  slogan: 'O cuidado que seu pet merece.',
+  slogan: 'Muito mais que cuidado: um segundo lar para o seu melhor amigo!',
   city: 'Curitiba – PR',
   phoneDigits: '4195432119',
   address: '',
   mapsUrl: '',
-  instagramHandle: '',
+  instagramHandle: INSTAGRAM_DEFAULT_HANDLE,
   knowledgeBase:
-    'Somos a Família Pet (Creche, Pousada, Estética e Pet Shop) em Curitiba – PR. Recebemos cães e gatos com respeito ao porte, rotina alimentar, horários de medicação e carteira de vacinação atualizada. Antes de confirmar no WhatsApp, gostamos de saber o nome do tutor, porte do pet, horários de remédios e situação das vacinas.',
+    'Day Care (Seg a Sex, 7h às 19h, entrada até 10h; apenas planos mensais e dias fixos, sem diária avulsa; tolerância 19h15; 19h15-19h40 R$ 25; >19h40 hospedagem; sáb/dom só hospedagem). Hotelzinho sem canis, baias ou gaiolas (sala adaptada com caminhas e mantinhas). Check-in 13h / Check-out 11h (antecipado/tardio meia creche R$ 25). Diárias não alunos: P R$ 75, M R$ 85, G R$ 100, GG R$ 120. Diárias alunos Day Care: P R$ 55, M R$ 65, G R$ 75. Reserva 30% antecipado + restante no check-in; feriados +50%; desistência <7 dias sem devolução; fds mínimo 3 diárias. Requisitos: castrado, V8/V10, antirrábica, gripe, giárdia, vermífugo, antipulgas e comportamento sociável. Avaliação comportamental gratuita (~2h na semana). Visitas sáb/dom com 48h de antecedência. Instagram @familiapet_daycare | Facebook Família Pet Day Care.',
   services: [
     {
-      id: 'creche-pousada',
-      title: 'Creche e Pousada com Socialização',
-      subtitle: 'Pátio amplo, brincadeiras e descanso supervisionado',
+      id: 'creche-pets',
+      title: 'Day Care – Creche',
+      subtitle: 'Planos mensais e dias fixos · Seg a Sex, 7h às 19h',
       description:
-        'Um ambiente alegre, seguro e acompanhado de perto, com recreação ao ar livre, áreas de descanso e rotina adaptada ao porte e à energia de cada pet na Família Pet.',
-      priceNote: 'Diárias, pacotes de creche e hospedagem sob consulta',
+        'Enriquecimento ambiental, brincadeiras com brinquedos e cordas, lanche da tarde, socialização supervisionada e descanso.',
+      priceNote: 'Planos mensais e dias fixos (sem diárias avulsas)',
+      image: '',
+      icon: 'paw',
+    },
+    {
+      id: 'pousada-confortavel',
+      title: 'Hotelzinho sem Canis',
+      subtitle: 'Hospedagem acolhedora · Diárias a partir de R$ 55',
+      description:
+        'Nada de canis, baias ou gaiolas: os cães dormem juntos em sala adaptada com caminhas e mantinhas.',
+      priceNote: 'Não alunos: R$ 75 a R$ 120 · Alunos: R$ 55 a R$ 75',
       image: '',
       icon: 'heart',
     },
     {
-      id: 'estetica',
-      title: 'Estética, Banho e Carinho Individual',
-      subtitle: 'Atenção dedicada em cada momento',
+      id: 'avaliacao-gratuita',
+      title: 'Avaliação Gratuita',
+      subtitle: 'Duração aproximada de 2h durante a semana',
       description:
-        'Banho, tosa, hidratação e cuidados estéticos com manejo gentil, produtos suaves e tranquilidade para que seu companheiro se sinta acolhido desde a chegada.',
-      priceNote: 'Valores por porte e pelagem informados pela equipe',
-      image: GROOMING_IMAGE,
-      icon: 'sparkles',
+        'Observamos a interação com pessoas e cães no pátio e no descanso para garantir adaptação segura e feliz.',
+      priceNote: 'Gratuita com agendamento prévio',
+      image: '',
+      icon: 'shield',
     },
     {
-      id: 'atendimento',
-      title: 'Cuidados com Horários, Remédios e Rotina',
-      subtitle: 'Transparência e tranquilidade em Curitiba',
+      id: 'grupo-whatsapp',
+      title: 'Grupo no WhatsApp',
+      subtitle: 'Fotos e vídeos dos pets durante todo o dia',
       description:
-        'Acompanhamos horários de alimentação, administração de medicamentos prescritos e conferência de vacinas para garantir segurança total enquanto você está fora.',
-      priceNote: 'Triagem rápida e agendamento direto pelo WhatsApp',
-      image: PHOTO_SCHNAUZER_FRIENDS,
-      icon: 'shield',
+        'Compartilhamos registros reais no grupo e seguimos horários de ração e medicações com total carinho.',
+      priceNote: 'Visitas sáb/dom com 48h de antecedência',
+      image: '',
+      icon: 'sparkles',
     },
   ],
 };
 
+export const DAYCARE_ROUTINE_ITEMS = [
+  'Enriquecimento ambiental e estímulos sensoriais.',
+  'Brincadeiras e interação supervisionada entre os cães.',
+  'Atividades com brinquedos, cordas, galhos e outros elementos.',
+  'Momentos de alimentação e lanche da tarde.',
+  'Socialização respeitando o ritmo e o perfil de cada pet.',
+  'Momentos de descanso e relaxamento durante o dia.',
+];
+
+export const HOSTING_BRING_ITEMS = [
+  'Carteirinha de vacinação atualizada (pode ser enviada por foto).',
+  'Ração suficiente para todo o período da estadia.',
+  'Uma peça de roupa com o cheirinho do tutor.',
+  'Manta ou cobertor favorito do pet, caso tenha.',
+];
+
+export const MANDATORY_REQUIREMENTS = [
+  'Estar castrado(a).',
+  'Vacinação em dia: V8 ou V10, antirrábica, gripe e giárdia.',
+  'Vermifugação atualizada.',
+  'Proteção contra pulgas e carrapatos em dia.',
+  'Ser sociável e possuir comportamento adequado para convivência em grupo (não recebemos cães agressivos ou antissociais).',
+];
+
+export const EVALUATION_ASPECTS = [
+  'Interação com pessoas',
+  'Interação com outros cães',
+  'Comportamento individual',
+  'Comportamento no pátio e ambiente externo',
+  'Comportamento no espaço de descanso',
+];
+
+export const OVERNIGHT_RATES_REGULAR = [
+  { size: 'Porte Pequeno', price: 'R$ 75' },
+  { size: 'Porte Médio', price: 'R$ 85' },
+  { size: 'Porte Grande', price: 'R$ 100' },
+  { size: 'Porte GG', price: 'R$ 120' },
+];
+
+export const OVERNIGHT_RATES_DAYCARE_STUDENTS = [
+  { size: 'Porte Pequeno', price: 'R$ 55' },
+  { size: 'Porte Médio', price: 'R$ 65' },
+  { size: 'Porte Grande', price: 'R$ 75' },
+];
+
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: 'patio-agua',
-    title: 'Diversão refrescante no pátio',
-    category: 'Creche Família Pet',
-    alt: 'Golden retriever brincando alegremente na água com outros cães no pátio da Família Pet',
-    image: PHOTO_PATIO_WATER,
-    colSpanClass: 'md:col-span-5',
-    aspectClass: 'aspect-[4/5]',
-  },
-  {
-    id: 'deck-amigos',
-    title: 'Convivência ao sol com a turma',
-    category: 'Socialização · Curitiba',
-    alt: 'Cães convivendo felizes no deck de madeira e pátio da Família Pet',
-    image: PHOTO_DECK_FRIENDS,
-    colSpanClass: 'md:col-span-7',
+    id: 'gangorra-frenchie',
+    title: 'Estímulos e enriquecimento no pátio',
+    category: 'Day Care',
+    alt: 'Buldogue francês sorridente sobre gangorra colorida no pátio da Família Pet',
+    image: PHOTO_FRENCHIE_SEESAW,
+    colSpanClass: '',
     aspectClass: 'aspect-[4/3]',
   },
   {
-    id: 'dachshund-patio',
-    title: 'Tranquilidade no pátio de recreação',
-    category: 'Pequeno e Médio Porte',
-    alt: 'Dachshund tranquilo descansando no pátio com escorregador azul e amigos ao fundo',
-    image: PHOTO_DACHSHUND_SLIDE,
-    colSpanClass: 'md:col-span-4',
-    aspectClass: 'aspect-[4/5]',
+    id: 'golden-agua',
+    title: 'Muita alegria ao ar livre',
+    category: 'Brincadeiras',
+    alt: 'Golden retriever feliz e refrescado após brincar com água no pátio',
+    image: PHOTO_GOLDEN_WET,
+    colSpanClass: '',
+    aspectClass: 'aspect-[4/3]',
   },
   {
-    id: 'amiguinhos',
-    title: 'Atenção e carinho em cada momento',
-    category: 'Cuidado Individual',
-    alt: 'Cães alegres e bem cuidados aproveitando o espaço aberto da Família Pet',
-    image: PHOTO_SCHNAUZER_FRIENDS,
-    colSpanClass: 'md:col-span-4',
-    aspectClass: 'aspect-[4/5]',
+    id: 'piscina-mangueira',
+    title: 'Diversão na piscina nos dias quentes',
+    category: 'Enriquecimento Sensorial',
+    alt: 'Cães brincando juntos em volta da piscina azul com jato de água',
+    image: PHOTO_HOSE_POOL,
+    colSpanClass: '',
+    aspectClass: 'aspect-[4/3]',
   },
   {
-    id: 'alegria-diaria',
-    title: 'Alegria garantida todos os dias',
-    category: 'Pousada e Creche',
-    alt: 'Dachshund sorridente interagindo com a equipe no pátio da Família Pet',
-    image: PHOTO_DACHSHUND_HAPPY,
-    colSpanClass: 'md:col-span-4',
-    aspectClass: 'aspect-[4/5]',
+    id: 'patio-corrida',
+    title: 'Pátio amplo para gastar energia',
+    category: 'Socialização',
+    alt: 'Cães correndo livremente pelo pátio amplo com escorregador e piscina',
+    image: PHOTO_PATIO_SLIDE_RUN,
+    colSpanClass: '',
+    aspectClass: 'aspect-[4/3]',
+  },
+  {
+    id: 'salto-agua',
+    title: 'Energia positiva e interação',
+    category: 'Atividades Guiadas',
+    alt: 'Cães saltando em sincronia para brincar com a água no pátio',
+    image: PHOTO_WATER_JUMP_DUO,
+    colSpanClass: '',
+    aspectClass: 'aspect-[4/3]',
+  },
+  {
+    id: 'piscina-pulo',
+    title: 'Momentos registrados para o grupo',
+    category: 'Grupo WhatsApp',
+    alt: 'Cão branco saltando com alegria ao lado da piscina no pátio verde',
+    image: PHOTO_WATER_LEAP_POOL,
+    colSpanClass: '',
+    aspectClass: 'aspect-[4/3]',
+  },
+  {
+    id: 'dupla-gangorra',
+    title: 'Amizades de todos os portes',
+    category: 'Convivência Segura',
+    alt: 'Cão branco peludo sobre gangorra ao lado de um golden retriever no pátio',
+    image: PHOTO_WHITE_FLUFFY_SEESAW,
+    colSpanClass: '',
+    aspectClass: 'aspect-[4/3]',
+  },
+  {
+    id: 'sombra-arvores',
+    title: 'Área arborizada para descanso',
+    category: 'Conforto e Sombra',
+    alt: 'Cães relaxando à sombra das árvores e em caminhas suspensas no pátio',
+    image: PHOTO_SHADED_PATIO,
+    colSpanClass: '',
+    aspectClass: 'aspect-[4/3]',
+  },
+];
+
+export interface TestimonialItem {
+  id: string;
+  name: string;
+  initials: string;
+  quote: string;
+  petInfo: string;
+}
+
+export const TESTIMONIALS: TestimonialItem[] = [
+  {
+    id: 'juliana',
+    name: 'Juliana S.',
+    initials: 'JS',
+    quote:
+      'Lugar incrível! Meu cachorro volta sempre feliz, calmo e super bem cuidado.',
+    petInfo: 'Tutora em Curitiba',
+  },
+  {
+    id: 'carlos',
+    name: 'Carlos M.',
+    initials: 'CM',
+    quote:
+      'Equipe atenciosa e recebo fotos e vídeos no grupo o dia todo. Sem canis, dorme igual em casa!',
+    petInfo: 'Tutor em Curitiba',
+  },
+  {
+    id: 'fernanda',
+    name: 'Fernanda A.',
+    initials: 'FA',
+    quote:
+      'Super recomendo! A avaliação gratuita deu muita segurança e meu pet ama ficar na Família Pet!',
+    petInfo: 'Tutora em Curitiba',
   },
 ];
 

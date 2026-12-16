@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { GallerySection } from './components/GallerySection';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { PresentationSection } from './components/PresentationSection';
@@ -10,30 +9,44 @@ import { ReceptionDrawer } from './components/ReceptionDrawer';
 import { ServicesSection } from './components/ServicesSection';
 import { SettingsModal, type SettingsTab } from './components/SettingsModal';
 import { SpaceSection } from './components/SpaceSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
 import { WhatsAppPreFilterModal } from './components/WhatsAppPreFilterModal';
 import { DEFAULT_BUSINESS_CONFIG } from './data/defaultConfig';
 import type { BusinessConfig } from './types/site';
 
-const STORAGE_KEY = 'familia_pet_business_config_v3';
+const STORAGE_KEY = 'familia_pet_business_config_v5';
 
 function loadStoredConfig(): BusinessConfig {
   try {
-    const raw =
-      window.localStorage.getItem(STORAGE_KEY) ||
-      window.localStorage.getItem('familia_pet_business_config_v2');
-    if (!raw) return DEFAULT_BUSINESS_CONFIG;
-    const parsed = JSON.parse(raw) as Partial<BusinessConfig>;
-    const services =
-      Array.isArray(parsed.services) && parsed.services.length > 0
-        ? parsed.services.map((s) =>
-            s.id === 'creche-pousada' ? { ...s, image: '' } : s,
-          )
-        : DEFAULT_BUSINESS_CONFIG.services;
-    return {
-      ...DEFAULT_BUSINESS_CONFIG,
-      ...parsed,
-      services,
-    };
+    const rawV5 = window.localStorage.getItem(STORAGE_KEY);
+    if (rawV5) {
+      const parsed = JSON.parse(rawV5) as Partial<BusinessConfig>;
+      return {
+        ...DEFAULT_BUSINESS_CONFIG,
+        ...parsed,
+        services:
+          Array.isArray(parsed.services) && parsed.services.length > 0
+            ? parsed.services
+            : DEFAULT_BUSINESS_CONFIG.services,
+      };
+    }
+
+    const rawPrev =
+      window.localStorage.getItem('familia_pet_business_config_v4') ||
+      window.localStorage.getItem('familia_pet_business_config_v3');
+    if (rawPrev) {
+      const parsed = JSON.parse(rawPrev) as Partial<BusinessConfig>;
+      return {
+        ...DEFAULT_BUSINESS_CONFIG,
+        phoneDigits: parsed.phoneDigits || DEFAULT_BUSINESS_CONFIG.phoneDigits,
+        address: parsed.address ?? '',
+        mapsUrl: parsed.mapsUrl ?? '',
+        instagramHandle:
+          parsed.instagramHandle?.trim() || DEFAULT_BUSINESS_CONFIG.instagramHandle,
+      };
+    }
+
+    return DEFAULT_BUSINESS_CONFIG;
   } catch {
     return DEFAULT_BUSINESS_CONFIG;
   }
@@ -72,73 +85,71 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6FCFC] text-[#0D2B2E]">
+    <div className="min-h-screen bg-[#E5F9FE] text-[#082F49]">
       <Header
         brandName={config.name}
-        onOpenReception={() => openReceptionWithPrompt()}
+        onOpenWhatsAppFilter={() => openWhatsAppFilter()}
       />
 
       <main>
         <HeroSection brandName={config.name} />
-
-        <PresentationSection
-          brandName={config.name}
-          slogan={config.slogan}
-          city={config.city}
-          onOpenReception={() => openReceptionWithPrompt()}
-          onOpenWhatsAppFilter={() => openWhatsAppFilter()}
-        />
 
         <ServicesSection
           services={config.services}
           onOpenSettings={() => openSettingsOn('services')}
           onConsultService={(title) =>
             openReceptionWithPrompt(
-              `Gostaria de saber mais detalhes e valores sobre "${title}" na ${config.name}.`,
+              `Gostaria de saber mais detalhes sobre "${title}" na ${config.name}.`,
             )
           }
+          onOpenWhatsAppFilter={(note) => openWhatsAppFilter(note)}
+        />
+
+        <PresentationSection
+          brandName={config.name}
+          slogan={config.slogan}
+          city={config.city}
+          onOpenReception={() => openReceptionWithPrompt()}
+          onOpenWhatsAppFilter={(note) => openWhatsAppFilter(note)}
         />
 
         <SpaceSection
           brandName={config.name}
-          city={config.city}
           onConsultOnboarding={() =>
-            openReceptionWithPrompt(
-              `Como funciona o acolhimento e adaptação do meu pet na ${config.name}?`,
+            openWhatsAppFilter(
+              'Gostaria de agendar a Avaliação Comportamental Gratuita ou visita ao espaço (sáb/dom com 48h de antecedência).',
             )
           }
         />
 
-        <GallerySection />
+        <TestimonialsSection />
 
         <ContactSection
           brandName={config.name}
           city={config.city}
-          phoneDigits={config.phoneDigits}
           address={config.address}
           mapsUrl={config.mapsUrl}
+          instagramHandle={config.instagramHandle}
           onOpenReception={() => openReceptionWithPrompt()}
-          onOpenWhatsAppFilter={() => openWhatsAppFilter()}
+          onOpenWhatsAppFilter={(note) => openWhatsAppFilter(note)}
           onOpenLocationSettings={() => openSettingsOn('contact')}
         />
       </main>
 
       <Footer
         brandName={config.name}
-        slogan={config.slogan}
         city={config.city}
         phoneDigits={config.phoneDigits}
         instagramHandle={config.instagramHandle}
         onOpenWhatsAppFilter={() => openWhatsAppFilter()}
         onOpenSettings={() => openSettingsOn('ai')}
-        onOpenSocialSettings={() => openSettingsOn('contact')}
       />
 
       <button
         type="button"
         onClick={() => openReceptionWithPrompt()}
         aria-label={`Abrir atendimento 24 horas da ${config.name}`}
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-3 h-12 sm:h-13 px-4 sm:px-5 rounded-full bg-gradient-to-r from-[#008E97] to-[#00A7B2] text-white font-semibold text-sm shadow-lg shadow-[#05454B]/20 hover:brightness-105 active:scale-[0.97] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#008E97]"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 h-12 sm:h-13 px-4 sm:px-5 rounded-full pink-glow-btn text-white font-semibold text-sm active:scale-[0.97] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#FF1E8E]"
       >
         <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
         <span className="hidden sm:inline whitespace-nowrap">
