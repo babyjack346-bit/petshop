@@ -31,7 +31,6 @@ type GuideTab = 'daycare' | 'hotelzinho' | 'requisitos';
 interface ServicesSectionProps {
   services: ServiceItem[];
   onOpenSettings: () => void;
-  onConsultService: (serviceTitle: string) => void;
   onOpenWhatsAppFilter: (prefillNotes?: string) => void;
 }
 
@@ -54,7 +53,6 @@ function renderServiceIcon(icon: ServiceIconType) {
 export function ServicesSection({
   services,
   onOpenSettings,
-  onConsultService,
   onOpenWhatsAppFilter,
 }: ServicesSectionProps) {
   const [activeTab, setActiveTab] = useState<GuideTab>('daycare');
@@ -90,15 +88,14 @@ export function ServicesSection({
           </button>
         </div>
 
+        {/* Cards meramente demonstrativos (sem ação ao clicar) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((service) => (
-            <button
+            <article
               key={service.id}
-              type="button"
-              onClick={() => onConsultService(service.title)}
-              className="group text-center bg-white rounded-[1.75rem] p-7 border border-[#00A6CE]/12 shadow-[0_14px_34px_-14px_rgba(0,130,175,0.22)] hover:shadow-[0_18px_38px_-12px_rgba(255,30,142,0.28)] hover:border-[#FF2E93]/45 transition-all duration-200 flex flex-col items-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1E8E]"
+              className="text-center bg-white rounded-[1.75rem] p-7 border border-[#00A6CE]/12 shadow-[0_14px_34px_-14px_rgba(0,130,175,0.22)] flex flex-col items-center"
             >
-              <span className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FF4DA6] to-[#E60073] text-white shadow-lg shadow-[#FF1E8E]/30 mb-5 transition-transform duration-200 group-hover:scale-105">
+              <span className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FF4DA6] to-[#E60073] text-white shadow-lg shadow-[#FF1E8E]/30 mb-5">
                 {renderServiceIcon(service.icon)}
               </span>
 
@@ -110,10 +107,12 @@ export function ServicesSection({
                 {service.description}
               </p>
 
-              <span className="text-xs font-semibold text-[#FF1E8E] group-hover:underline">
-                {service.priceNote || 'Consultar na recepção 24h'}
-              </span>
-            </button>
+              {service.priceNote && (
+                <span className="text-xs font-semibold text-[#FF1E8E]">
+                  {service.priceNote}
+                </span>
+              )}
+            </article>
           ))}
         </div>
 
@@ -552,16 +551,6 @@ export function ServicesSection({
                       >
                         <MessageCircle className="w-4 h-4" aria-hidden="true" />
                         <span>Agendar avaliação gratuita</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onConsultService('Avaliação Comportamental Gratuita')
-                        }
-                        className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-white border border-[#00A6CE]/25 text-[#0074A8] hover:text-[#FF1E8E] text-sm font-semibold cursor-pointer"
-                      >
-                        <span>Tirar dúvidas com a IA</span>
                       </button>
                     </div>
                   </div>

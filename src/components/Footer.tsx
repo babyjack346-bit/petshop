@@ -71,7 +71,7 @@ export function Footer({
             className="inline-flex items-center gap-1.5 hover:text-[#FF5BAE] transition-colors cursor-pointer"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Personalizar serviços e base da IA</span>
+            <span>Personalizar informações</span>
           </button>
 
           <span className="inline-flex items-center gap-2 font-medium text-white">

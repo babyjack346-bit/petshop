@@ -1,6 +1,5 @@
 import {
   ExternalLink,
-  Heart,
   MapPin,
   MessageCircle,
   SlidersHorizontal,
@@ -16,7 +15,6 @@ interface ContactSectionProps {
   address: string;
   mapsUrl: string;
   instagramHandle: string;
-  onOpenReception: () => void;
   onOpenWhatsAppFilter: (prefillNotes?: string) => void;
   onOpenLocationSettings: () => void;
 }
@@ -27,7 +25,6 @@ export function ContactSection({
   address,
   mapsUrl,
   instagramHandle,
-  onOpenReception,
   onOpenWhatsAppFilter,
   onOpenLocationSettings,
 }: ContactSectionProps) {
@@ -127,20 +124,8 @@ export function ContactSection({
             </button>
 
             <p className="text-sm font-medium text-white/90">
-              Agende sua Avaliação Comportamental Gratuita!
+              Agende sua Avaliação Comportamental Gratuita pelo WhatsApp!
             </p>
-
-            <button
-              type="button"
-              onClick={onOpenReception}
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer"
-            >
-              <Heart
-                className="w-3.5 h-3.5 text-[#FF5BAE] fill-[#FF5BAE]"
-                aria-hidden="true"
-              />
-              <span>Tirar dúvidas com a Recepção IA 24h</span>
-            </button>
           </div>
 
           <div className="lg:col-span-3 flex justify-center lg:justify-end">

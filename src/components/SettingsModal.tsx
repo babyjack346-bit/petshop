@@ -125,7 +125,7 @@ export function SettingsModal({
               Personalizar {draft.name}
             </h2>
             <p className="text-xs text-[#2C6166] mt-0.5">
-              As alterações atualizam o site e a recepção virtual 24h.
+              As alterações atualizam as informações exibidas no site.
             </p>
           </div>
           <button
@@ -170,7 +170,7 @@ export function SettingsModal({
                 : 'border-transparent text-[#2C6166] hover:text-[#073A40]'
             }`}
           >
-            Base da IA
+            Automações GitHub
           </button>
         </div>
 

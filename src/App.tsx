@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
-import { MessageCircle } from 'lucide-react';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { PresentationSection } from './components/PresentationSection';
-import { ReceptionDrawer } from './components/ReceptionDrawer';
 import { ServicesSection } from './components/ServicesSection';
 import { SettingsModal, type SettingsTab } from './components/SettingsModal';
 import { SpaceSection } from './components/SpaceSection';
@@ -54,8 +52,6 @@ function loadStoredConfig(): BusinessConfig {
 
 export default function App() {
   const [config, setConfig] = useState<BusinessConfig>(() => loadStoredConfig());
-  const [receptionOpen, setReceptionOpen] = useState(false);
-  const [seedQuestion, setSeedQuestion] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [settingsTab, setSettingsTab] = useState<SettingsTab>('services');
   const [whatsAppModalOpen, setWhatsAppModalOpen] = useState(false);
@@ -68,11 +64,6 @@ export default function App() {
       // Ignore storage quota issues
     }
   }, [config]);
-
-  const openReceptionWithPrompt = (prompt?: string) => {
-    setSeedQuestion(prompt ?? null);
-    setReceptionOpen(true);
-  };
 
   const openSettingsOn = (tab: SettingsTab) => {
     setSettingsTab(tab);
@@ -97,11 +88,6 @@ export default function App() {
         <ServicesSection
           services={config.services}
           onOpenSettings={() => openSettingsOn('services')}
-          onConsultService={(title) =>
-            openReceptionWithPrompt(
-              `Gostaria de saber mais detalhes sobre "${title}" na ${config.name}.`,
-            )
-          }
           onOpenWhatsAppFilter={(note) => openWhatsAppFilter(note)}
         />
 
@@ -109,7 +95,6 @@ export default function App() {
           brandName={config.name}
           slogan={config.slogan}
           city={config.city}
-          onOpenReception={() => openReceptionWithPrompt()}
           onOpenWhatsAppFilter={(note) => openWhatsAppFilter(note)}
         />
 
@@ -130,7 +115,6 @@ export default function App() {
           address={config.address}
           mapsUrl={config.mapsUrl}
           instagramHandle={config.instagramHandle}
-          onOpenReception={() => openReceptionWithPrompt()}
           onOpenWhatsAppFilter={(note) => openWhatsAppFilter(note)}
           onOpenLocationSettings={() => openSettingsOn('contact')}
         />
@@ -142,28 +126,7 @@ export default function App() {
         phoneDigits={config.phoneDigits}
         instagramHandle={config.instagramHandle}
         onOpenWhatsAppFilter={() => openWhatsAppFilter()}
-        onOpenSettings={() => openSettingsOn('ai')}
-      />
-
-      <button
-        type="button"
-        onClick={() => openReceptionWithPrompt()}
-        aria-label={`Abrir atendimento 24 horas da ${config.name}`}
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 h-12 sm:h-13 px-4 sm:px-5 rounded-full pink-glow-btn text-white font-semibold text-sm active:scale-[0.97] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#FF1E8E]"
-      >
-        <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
-        <span className="hidden sm:inline whitespace-nowrap">
-          Recepção 24h
-        </span>
-      </button>
-
-      <ReceptionDrawer
-        isOpen={receptionOpen}
-        onClose={() => setReceptionOpen(false)}
-        config={config}
-        seedQuestion={seedQuestion}
-        onConsumeSeed={() => setSeedQuestion(null)}
-        onOpenWhatsAppFilter={(note) => openWhatsAppFilter(note)}
+        onOpenSettings={() => openSettingsOn('services')}
       />
 
       <WhatsAppPreFilterModal

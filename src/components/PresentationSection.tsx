@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { ChevronRight, Heart, MessageCircle, PawPrint } from 'lucide-react';
+import { ChevronRight, Heart, PawPrint } from 'lucide-react';
 import { PRESENTATION_IMAGE } from '../data/defaultConfig';
 
 interface PresentationSectionProps {
   brandName: string;
   slogan: string;
   city: string;
-  onOpenReception: () => void;
   onOpenWhatsAppFilter: (prefillNotes?: string) => void;
 }
 
@@ -14,7 +13,6 @@ export function PresentationSection({
   brandName,
   slogan,
   city,
-  onOpenReception,
   onOpenWhatsAppFilter,
 }: PresentationSectionProps) {
   const [imgError, setImgError] = useState(false);
@@ -91,15 +89,6 @@ export function PresentationSection({
               >
                 <span>Agendar Avaliação Gratuita</span>
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenReception}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white border border-[#00A6CE]/25 text-[#0074A8] hover:border-[#FF2E93]/50 hover:text-[#FF1E8E] font-semibold text-sm sm:text-base transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A6CE]"
-              >
-                <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                <span>Recepção IA 24h</span>
               </button>
             </div>
           </div>
